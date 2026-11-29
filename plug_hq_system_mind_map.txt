@@ -1,0 +1,55 @@
+PLUG HQ — SYSTEM & WORKFLOW MIND MAP
+========================================================================
+
+[ PLUG HQ WEB PLATFORM (Custom Domain) ]
+ │
+ ├── 1. PUBLIC STOREFRONT (Mobile-First for Snapchat Traffic)
+ │    ├── Header & Brand Identity
+ │    │    ├── Plug HQ Logo & Tagline ("We Source From China & Deliver in Ghana")
+ │    │    └── Quick Social Bar (Snapchat Deep Link, WhatsApp Chat, Direct Call)
+ │    │
+ │    ├── Past Deliveries & Showcase Catalog
+ │    │    ├── Filter by Category & Status (Sold / In Transit / Available to Order)
+ │    │    ├── Product Card
+ │    │    │    ├── Photo Gallery (1688 Photos or Local Camera Photos)
+ │    │    │    ├── English Title, Description & Key Specs
+ │    │    │    └── Transparent Price Breakdown (GHS)
+ │    │    │         ├── Item Cost (GHS)
+ │    │    │         ├── China-to-Ghana Shipping + Service Margin (GHS)
+ │    │    │         └── Local Ghana Delivery Fee (GHS)
+ │    │    └── "Order Similar on Snapchat / WhatsApp" Pre-filled CTA Button
+ │    │
+ │    └── Custom Item Sourcing Request Funnel ("Can't Find It? Ask Us!")
+ │         ├── Upload Photo of Desired Item (From Gallery/Camera)
+ │         ├── Paste Reference Link (1688, TikTok, Instagram, Snapchat)
+ │         ├── Item Notes (Size, Color, Quantity) & Delivery Area in Ghana
+ │         └── Customer Contact Info (Snapchat Username / WhatsApp Number)
+ │
+ ├── 2. RESTRICTED ADMIN PORTAL (Hard-Capped at 10 Authorized Users)
+ │    ├── Authentication & Access Control
+ │    │    ├── Invite-Only Login (No Public Sign-Up)
+ │    │    ├── Database Trigger Lock (Max 10 Active Admin Accounts)
+ │    │    └── Roles: Owner (Manage Staff Slots) & Staff (Manage Listings/Requests)
+ │    │
+ │    ├── Workflow A: Hybrid 1688 Link Importer
+ │    │    ├── Step 1: Paste 1688 Product URL
+ │    │    ├── Step 2: Auto-Scraper & Translator (Pulls Photos, Title & Specs -> English)
+ │    │    ├── Step 3: Side-by-Side Draft Panel (Admin Fixes Blocked/Missing Fields)
+ │    │    └── Step 4: Self-Input Pricing (Item Price + Shipping/Margin + Local Delivery) -> Publish
+ │    │
+ │    ├── Workflow B: Direct Camera / Unlisted Item Uploader
+ │    │    ├── Step 1: Take Photo on Phone or Select from Gallery
+ │    │    ├── Step 2: Paste or Type Product Title, Description & Specs
+ │    │    ├── Step 3: Self-Input Pricing (Based on Past Delivery Weight Experience)
+ │    │    └── Step 4: Set Status (Sold / In Transit / Available) -> Publish
+ │    │
+ │    └── Sourcing Requests Inbox
+ │         ├── View Customer Photo Requests & Contact Handles
+ │         ├── Record Quote (Item GHS + Shipping/Margin GHS)
+ │         └── Update Status (New -> Quoted -> Ordered -> Delivered)
+ │
+ └── 3. DATA & INFRASTRUCTURE LAYER
+      ├── Frontend: Next.js + Tailwind CSS (Fast Load in Snapchat In-App Browser)
+      ├── Backend & DB: Supabase (PostgreSQL + Row-Level Security + 10-User Trigger)
+      ├── Storage: Cloud Image Bucket (Compressed Mobile Camera Uploads)
+      └── Import Engine: Node.js 1688 Parser + Chinese-to-English Translation API

@@ -1,0 +1,219 @@
+PLUG HQ - 1688 IMPORTER SETUP INPUTS
+===================================
+
+I can build the importer codebase, SQL migrations, API skeleton, and Chrome extension scaffold now.
+I CANNOT create external accounts, secrets, or Supabase projects for you. Fill in the values below, then tell me "inputs ready" (or paste the values you want placed into .env.local).
+
+STATUS
+------
+[x] Supabase project created
+[ ] .env.local filled (local file intentionally not committed; set values in hosting/secret manager)
+[x] SQL migrations run in Supabase
+[x] Storage bucket created
+[x] Importer secret chosen (keep in secret manager; do not paste into this file)
+[ ] Extension loaded in Chrome
+[ ] Optional translation key added
+[x] Web UI uploaded to GitHub: https://github.com/projectssector/PlugHQ-Web-Database (main)
+
+
+1) SUPABASE PROJECT (required before real DB publish)
+----------------------------------------------------
+Create at: https://supabase.com/dashboard
+
+After creating project, collect:
+- GitHub repo (Web UI): https://github.com/projectssector/PlugHQ-Web-Database
+- Project URL:
+  NEXT_PUBLIC_SUPABASE_URL=https://hokfvavfklhtrpenvhph.supabase.co
+
+- Publishable/anon key (Project Settings > API):
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+- Service role key (Project Settings > API, KEEP PRIVATE, server only):
+  SUPABASE_SERVICE_ROLE_KEY=
+
+Where to put them:
+- Copy .env.example to .env.local
+- Fill values in .env.local
+- NEVER commit .env.local or service role key
+
+I will also need:
+- Supabase project ref/name (optional, for your reference):
+  SUPABASE_PROJECT_REF=
+
+
+2) SQL MIGRATIONS (I will create files; you run them)
+-----------------------------------------------------
+After Supabase project exists, run SQL files in Supabase SQL Editor in order:
+1. supabase/migrations/0001_importer_schema.sql
+2. supabase/migrations/0002_storage_and_rls.sql
+
+Tell me when done:
+- [ ] 0001 ran successfully
+- [ ] 0002 ran successfully
+- Any SQL error output (paste here if errors):
+
+
+3) STORAGE BUCKET (for downloaded 1688 images)
+----------------------------------------------
+In Supabase Storage, create bucket:
+- Bucket name: product-images
+- Public bucket: YES (for storefront image URLs) OR NO + signed URLs (tell me which)
+  Recommended for this phase: YES, public read, admin/service write only.
+
+Fill in:
+STORAGE_BUCKET=product-images
+STORAGE_PUBLIC_READ=true
+
+
+4) IMPORTER SHARED SECRET (required for extension -> app ingest)
+----------------------------------------------------------------
+Pick a long random secret. The Chrome extension will send it as x-importer-secret.
+Do NOT use a simple word.
+
+IMPORTER_SHARED_SECRET=
+
+Example generation (PowerShell):
+[Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }) -as [byte[]])
+
+Also set the app URL the extension should post to:
+IMPORT_APP_URL=http://localhost:3000
+
+
+5) ADMIN ACCESS (recommended before real publish)
+------------------------------------------------
+Current /admin is open in prototype. Before real use, decide:
+
+- Admin emails allowed (comma-separated):
+  ADMIN_ALLOWED_EMAILS=
+
+- Do you want me to wire Supabase Auth now or keep admin open locally until auth phase?
+  AUTH_MODE=local_open | supabase_auth
+
+
+6) TRANSLATION (optional, can be added later)
+---------------------------------------------
+Current plan: extract raw Chinese text, store it, allow manual edit. Translation adapter is pluggable.
+
+Choose one:
+TRANSLATION_PROVIDER=none | openai | deepl | google
+
+If using a provider, provide:
+TRANSLATION_API_KEY=
+TRANSLATION_MODEL_OR_ENDPOINT=
+
+
+7) 1688 EXTRACTION - BROWSER EXTENSION (no account needed, but install required)
+--------------------------------------------------------------------------------
+I will create: tools/1688-importer-extension/
+
+You will need to:
+1. Open Chrome > chrome://extensions
+2. Enable Developer mode
+3. Click "Load unpacked"
+4. Select tools/1688-importer-extension
+5. Open extension options and set:
+   - App URL: http://localhost:3000 (or deployed URL)
+   - Shared secret: same IMPORTER_SHARED_SECRET
+6. Log into 1688 in Chrome
+7. Open a product page like https://detail.1688.com/offer/...
+8. Click extension "Send to Plug HQ"
+
+I need from you after install:
+- [ ] Extension loaded
+- [ ] Secret configured
+- [ ] Test product URL sent successfully
+- Test URL used:
+
+
+8) OPTIONAL DEPLOYMENT INFO (only if you want deployed ingest)
+--------------------------------------------------------------
+If you want extension to send to deployed app instead of localhost:
+- Deployed app URL:
+  DEPLOYED_APP_URL=
+- Ensure env vars are set in hosting provider
+- Ensure HTTPS is used
+
+
+WHAT I CAN DO NOW WITHOUT YOUR INPUTS
+-------------------------------------
+- Create Supabase SQL migration files in supabase/migrations/
+- Create .env.example
+- Build importer data types and local fallback store (.data/, gitignored)
+- Build API route skeletons: ingest, drafts list/get/patch, publish
+- Build Chrome extension scaffold for 1688 offer extraction
+- Wire admin importer panel to real draft flow with local fallback
+- Keep storefront/admin reading from existing seed data until DB connected
+
+WHAT I NEED BEFORE REAL PERSISTED PUBLISH
+-----------------------------------------
+- Supabase URL + keys in .env.local or hosting environment variables (project created; keys not in repo)
+- SQL migrations run (done)
+- Storage bucket created (done)
+- IMPORTER_SHARED_SECRET set in runtime and extension (chosen; keep it out of this file and git)
+- Choose auth mode: keep local_open for local testing, switch to supabase_auth before public launch
+
+
+PASTE COMPLETED VALUES HERE (optional quick copy)
+-------------------------------------------------
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+IMPORTER_SHARED_SECRET=
+IMPORT_APP_URL=http://localhost:3000
+STORAGE_BUCKET=product-images
+STORAGE_PUBLIC_READ=true
+ADMIN_ALLOWED_EMAILS=
+AUTH_MODE=local_open
+TRANSLATION_PROVIDER=none
+TRANSLATION_API_KEY=
+TRANSLATION_MODEL_OR_ENDPOINT=
+
+
+WHAT'S NEXT (UPDATED AFTER SUPABASE BASE + GITHUB UPLOAD)
+---------------------------------------------------------
+1) INJECT SECRETS INTO THE RUNTIME (do not commit them)
+   - Local: copy .env.example to .env.local and fill:
+       NEXT_PUBLIC_SUPABASE_URL=https://hokfvavfklhtrpenvhph.supabase.co
+       NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon/publishable key>
+       SUPABASE_SERVICE_ROLE_KEY=<service role key, server only>
+       IMPORTER_SHARED_SECRET=<same secret used by the Chrome extension>
+   - Hosting/Vercel: add the same variables in Project Settings > Environment Variables.
+   - .gitignore excludes .env* (except .env.example); never paste real keys into this file.
+
+2) VERIFY THE SUPABASE BASE
+   - Confirm tables exist: authorized_admins, products, product_images, import_jobs,
+     import_job_images, customer_requests.
+   - Confirm RLS policies from 0002_storage_and_rls.sql are active.
+   - Confirm bucket product-images exists with public read.
+   - Add your owner email to authorized_admins with role 'owner' and is_active = true.
+
+3) CONNECT THE APP TO SUPABASE
+   - Replace hardcoded reads in src/lib/data.ts with published-product queries.
+   - Persist admin listing create/edit/status changes to products and product_images.
+   - Keep the local fallback store only for development/offline testing.
+
+4) CONNECT CUSTOMER REQUESTS
+   - Make public /request insert into customer_requests and create request_code.
+   - Make /admin/requests read the same table so submitted requests appear for staff.
+   - Replace the current WhatsApp-only client-side success flow.
+
+5) LOCK DOWN ADMIN BEFORE PUBLIC TRAFFIC
+   - Turn on Supabase Auth, invite-only signup and the authorized_admins allowlist.
+   - Protect every /admin/* route from the server side.
+   - Remove the empty-form "Enter admin panel" bypass in src/app/login/page.tsx.
+   - Replace placeholder WhatsApp, email and Snapchat values in src/lib/site.ts.
+
+6) FINISH THE REAL 1688 IMPORT PIPELINE
+   - Load tools/1688-importer-extension in Chrome and set app URL + shared secret.
+   - Send real offers to /api/import/ingest with x-importer-secret.
+   - Download images to the product-images bucket, translate raw Chinese text,
+     review drafts, then publish through the existing API routes.
+
+7) DEPLOY AND TEST
+   - Import https://github.com/projectssector/PlugHQ-Web-Database into Vercel (main branch).
+   - Add environment variables, deploy, then test /, /item/[slug], /request and /admin.
+   - Run npm run lint, npm run typecheck and npm run build after each code change.
+
+CURRENT REPO STATE: Web UI pushed to main on projectssector/PlugHQ-Web-Database.
+CURRENT SUPABASE STATE: migrations and storage bucket completed; runtime keys still need to be supplied.
+

@@ -1,0 +1,15 @@
+Phase_1 - Web page to display what we have sold and advertise that the individual can ask for what they want and contacts info
+A feature to add photos,descrption and price along with delivey fee also a programme that does this automatocally
+eg,i sent a link from a product from 1688
+it copies the image description and specsand places iton my application 
+
+description 
+we are a retail business called plug hq 
+we order idems that individuals want from china t5hrough 1688 app
+we contact the supplyer and make orders in which someone packages them and ships to ghana and we deliver the items to the customers 
+the price is broken in two the item price and shipping cost +our profit 
+the aim is to build a website that acts as an advertising site for items we have already orderd and sold and give contact info to now customers who want us to find items for them 
+
+
+Phase_2 - item logging and customer data base
+Record all orders, customers price , tracking etc

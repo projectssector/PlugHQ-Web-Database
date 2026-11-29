@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Plug HQ 1688 Importer",
+  "version": "0.1.0",
+  "description": "Extract 1688 product data from a logged-in tab and send it to Plug HQ importer.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://detail.1688.com/*",
+    "https://*.1688.com/*",
+    "http://localhost:3000/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Send to Plug HQ",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://detail.1688.com/*", "https://*.1688.com/offer/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

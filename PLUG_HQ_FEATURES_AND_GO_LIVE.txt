@@ -1,0 +1,320 @@
+================================================================================
+PLUG HQ WEB UI - FEATURE GUIDE AND GO-LIVE / TESTING INSTRUCTIONS
+================================================================================
+Document version : 1.0
+Project folder   : C:\Users\setor\Desktop\Workshop\PlugHQ\Plughq web Ui
+Application      : Next.js 16.4.6 (App Router), React 19.3.0, Tailwind CSS 4.3.3
+Business         : Plug HQ - sources goods from China (1688) and delivers in Ghana
+Document purpose : (1) list every feature of the site, (2) explain how to run it
+                   live so you can test it, (3) explain test admin access.
+
+--------------------------------------------------------------------------------
+0. QUICK START (READ THIS FIRST)
+--------------------------------------------------------------------------------
+Admin panel test access - NO LOGIN, NO INPUT REQUIRED:
+
+  Option A (fastest): open http://localhost:3000/admin directly in your browser.
+  Option B: open http://localhost:3000/login and click the big
+            "Enter admin panel" button. Type nothing.
+  Option C: on /login, leave the email and password boxes empty and click
+            "Sign in". It also goes to /admin.
+
+No password, email, cookie, token, or account is checked anywhere. All pages
+under /admin/* are open. This is intentional for this test/launch build.
+IMPORTANT: Do NOT invite real customers to a live public deployment in this
+state. See section 8 before a permanent public launch.
+
+Start the site locally:
+  npm install
+  npm run dev
+  Then open http://localhost:3000
+
+Start a production-style (go-live) server on your own machine:
+  npm run build
+  npm run start
+  Then open http://localhost:3000
+
+--------------------------------------------------------------------------------
+1. WHAT THE WEBSITE IS
+--------------------------------------------------------------------------------
+Plug HQ is a China-to-Ghana retail and custom sourcing business. Customers see
+items the company has already ordered/sold, with a transparent two-part price
+(item cost + shipping/service margin + local delivery), and can contact the
+business or request a custom item. Staff use the admin panel to prepare listings,
+review imported 1688 drafts, and manage customer requests.
+
+Current build status: complete visual/prototype front end. The public pages read
+from hardcoded seed data in src/lib/data.ts (8 products, 5 requests). Admin
+"save", "publish", "quote", "import" and "status change" actions update React
+component state only - they reset on refresh. There is no database, no real
+authentication, no file storage and no real 1688 scraper yet. The planning
+documents in the project root describe the intended Supabase-backed system.
+
+--------------------------------------------------------------------------------
+2. PUBLIC STOREFRONT FEATURES (no login needed)
+--------------------------------------------------------------------------------
+
+2.1 Home page - route "/"
+  - Marketing hero: "Found it in China? We'll get it here." with two calls to
+    action: "Request an item" (/request) and "Browse items" (#catalog).
+  - Trust/stat strip: 200+ items, 7-14 days, GHS pricing.
+  - Generated SVG product artwork collage (no external images required).
+  - Category shortcut chips built from CATEGORIES in src/lib/site.ts:
+    Phones & Tablets, Fashion, Electronics, Home & Living, Sneakers,
+    Accessories. Each links to the catalog with that category preselected.
+  - Catalog section (see 2.2).
+  - "How Plug HQ works" four-step process section.
+  - Custom sourcing call-to-action with contact buttons.
+
+2.2 Catalog filtering - component src/components/catalog.tsx
+  - Text search by title, description or category (URL param "q").
+  - Category dropdown filter (URL param "category").
+  - Status chips: All, Available to Order, In Transit, Previously Sold.
+  - Sorting: Recently Added, Price: Low to High, Price: High to Low.
+  - Responsive product card grid.
+
+2.3 Product cards - src/components/product-card.tsx
+  - Product artwork, status badge, category, title, total GHS price and
+    location ("Accra, Ghana"). Clicking a card opens its detail page.
+
+2.4 Product detail page - route "/item/[slug]"
+  - Pre-generated for all 8 seeded products (generateStaticParams).
+  - Unknown slug returns the standard Next.js 404 page.
+  - Breadcrumb: Home > Catalog > item title.
+  - Image gallery with 3 view variants and thumbnail selector
+    (src/components/gallery.tsx). Images are generated SVG art placeholders.
+  - Status badge (Available to Order / In Transit / Previously Sold) and
+    category label.
+  - Transparent price breakdown - src/components/price-breakdown.tsx:
+      Item price (GHS)
+      + Shipping & service fee (GHS)
+      + Local delivery fee (GHS)
+      = Estimated total (GHS)
+    Formatting via formatGHS in src/lib/site.ts (GH₵ with 2 decimals).
+  - Contact prompt with pre-filled WhatsApp message ("Hi Plug HQ, I'm
+    interested in <title>. Is it available?"), Snapchat and phone links.
+  - Specifications table, source/location/delivery info, and a note that
+    payment is handled directly with Plug HQ (no online checkout).
+  - Related products grid (same category, excluding the current item).
+
+2.5 Custom sourcing request page - route "/request"
+  - Form fields (src/components/request-form.tsx): full name, preferred
+    contact channel, Snapchat handle or WhatsApp number, item description,
+    reference link (1688/TikTok/Instagram/etc.), Ghana delivery location,
+    photo upload (filename only) and optional notes.
+  - On submit, shows a success screen and builds a pre-filled WhatsApp
+    message with the request details so the user can send it via WhatsApp.
+  - "What happens next?" explanation and a "no public pricing guesswork" note.
+  - LIMITATION: the request is NOT saved to any database and does not reach
+    the admin inbox. It only composes a WhatsApp message client-side.
+
+2.6 Contact integrations - src/lib/site.ts, src/components/contact-actions.tsx
+  - One-tap Snapchat link (https://www.snapchat.com/add/plughq).
+  - WhatsApp deep link (https://wa.me/<number>?text=<prefilled message>).
+  - Direct tel: link.
+  - Sticky site header with social/contact bar and GET search box
+    (src/components/site-header.tsx).
+  - Footer with explore links, contact details and process summary
+    (src/components/site-footer.tsx).
+  - Mobile bottom navigation bar with Home, Browse, Request and Chat
+    (src/components/mobile-nav.tsx); Chat opens WhatsApp.
+  - CONTACT PLACEHOLDERS that must be replaced before a real launch:
+      WhatsApp number : 233000000000 (display: +233 00 000 0000)
+      Email           : hello@plughq.example
+      Snapchat handle : @plug_hq
+    Edit src/lib/site.ts to set the real values.
+
+2.7 Staff portal links
+  - Header "Staff login" and footer "Staff portal" both point to /login.
+  - With this test build, /login leads straight to the open admin panel.
+
+--------------------------------------------------------------------------------
+3. ADMIN PANEL FEATURES (OPEN - NO CREDENTIALS IN THIS BUILD)
+--------------------------------------------------------------------------------
+All admin routes are wrapped by src/app/admin/layout.tsx -> AdminShell
+(src/components/admin/admin-shell.tsx): dark sidebar, top bar, mobile drawer,
+active-link highlighting, "View storefront" link, owner identity badge and a
+static "Team seats 3 / 10" display. The header search box is decorative only.
+
+3.1 Admin dashboard - route "/admin"
+  - Stat cards: Published listings (8), Open requests (3), Items delivered
+    (200+), Team seats (3 / 10). These are hardcoded demo numbers.
+  - Shortcut cards: New listing (/admin/listings/new), Import from 1688
+    (/admin/import), Requests (/admin/requests).
+  - Recent sourcing requests panel (from the seeded customerRequests array).
+  - Storefront status panel with counts by listing status.
+
+3.2 Listings table - route "/admin/listings"
+  - Searchable and status-filterable table (src/components/admin/admin-listings-table.tsx).
+  - Columns: item/artwork, status, source (1688 import or camera), price
+    breakdown, published/draft state.
+  - "View" opens the public product page in a new tab.
+  - LIMITATION: the "Edit" icon links to /admin/listings/new (the create form)
+    and does not load the selected product.
+
+3.3 New listing form - route "/admin/listings/new"
+  - Component: src/components/admin/listing-form.tsx.
+  - Two source tabs: "Camera / photo" (file input records only the filename)
+    and "Import from 1688" (switches to the importer workflow).
+  - Fields: title, description, category, listing status, specifications
+    (label/value pairs), item price (GHS), shipping + profit (GHS), local
+    delivery fee (GHS), internal weight in kg, staff-only internal notes,
+    publish toggle and a live preview card.
+  - "Save listing" only shows a local success message. Nothing is persisted.
+
+3.4 1688 importer - route "/admin/import"
+  - Component: src/components/admin/importer-panel.tsx.
+  - Paste a 1688 URL, click "Fetch draft"; after a short simulated delay a
+    hardcoded translated draft appears (Chinese title/specs mapped to English).
+  - Editable draft panel: title, description, specs, keep/remove photo toggles.
+  - Manual pricing fields with computed total; "Publish" toggles a local
+    confirmation message.
+  - LIMITATION: there is no network request to 1688 and no translation API.
+    The data is mock data defined in the component.
+
+3.5 Requests inbox - route "/admin/requests"
+  - Component: src/components/admin/requests-inbox.tsx.
+  - Filter/search seeded customer requests by status (New, Quoted, Ordered,
+    Delivered) or text.
+  - Select a request to see contact details, item notes, reference link,
+    delivery location and photo name.
+  - "Save quote" stores a quoted total in component state; status dropdown
+    changes the badge locally.
+  - LIMITATION: changes reset on refresh and public /request submissions do
+    not appear here.
+
+--------------------------------------------------------------------------------
+4. DATA AND FILE STRUCTURE
+--------------------------------------------------------------------------------
+src/app/            Routes and layouts (page.tsx per route, layout.tsx for admin)
+src/components/     Public UI components
+src/components/admin/  Admin UI components
+src/lib/data.ts     Product and CustomerRequest types, 8 seeded products,
+                    5 seeded requests, getProduct/relatedProducts/totalFor helpers
+src/lib/site.ts     Contact details, categories, GHS formatter, WhatsApp helper
+src/app/globals.css Tailwind theme tokens (ink, brand, canvas, line, etc.)
+next.config.ts      cacheComponents + partialPrefetching + Tailwind Turbopack loader
+
+Planning/reference docs in the project root:
+  Main Plan.txt, plug_hq_project_charter_word_ready.md,
+  plug_hq_project_plan_schema.md, plug_hq_system_mind_map.txt
+
+--------------------------------------------------------------------------------
+5. HOW TO RUN THE SITE FOR TESTING
+--------------------------------------------------------------------------------
+
+5.1 Local development (fastest, hot reload)
+  1. Open PowerShell in the project folder.
+  2. Run: npm install
+  3. Run: npm run dev
+  4. Open http://localhost:3000
+  5. Admin: http://localhost:3000/admin (no login needed)
+
+5.2 Local production-style test (closest to "go live")
+  1. Run: npm run build
+  2. Run: npm run start
+  3. Open http://localhost:3000
+  4. Test all routes listed in section 6.
+  This uses the real optimized production build and supports all Next.js
+  features. Use this before deploying to a hosting provider.
+
+5.3 Public "go live" deployment (Vercel - recommended for Next.js)
+  1. Create a GitHub/GitLab/Bitbucket repo and push this project folder to it.
+     Make sure node_modules and .next are ignored (.gitignore already exists).
+  2. Sign in at https://vercel.com and choose "Add New... > Project".
+  3. Import that repository. Vercel detects Next.js automatically; no custom
+     build command is needed (defaults: npm run build, output .next).
+  4. Click Deploy. Wait for the build to finish.
+  5. Open the provided <project>.vercel.app URL to test the live site.
+  6. Add your custom domain in Project Settings > Domains and point your DNS
+     as instructed. HTTPS is issued automatically.
+  7. Admin on the live URL: https://<your-domain>/admin - still no login in
+     this test build. Restrict it before real customer traffic (section 8).
+
+5.4 Self-hosted Node.js server (any VPS or cloud VM)
+  1. Copy the project (without node_modules) to the server.
+  2. Install dependencies: npm ci
+  3. Build: npm run build
+  4. Start: npm run start (listens on port 3000 by default; set PORT=xxxx to
+     change it, and put Nginx/Caddy in front for HTTPS).
+  5. Keep the process alive with systemd, pm2 or your platform's process manager.
+  Note: npm run dev must NOT be used as the public production server.
+
+5.5 Docker / other platforms
+  Next.js 16 can also run as a Docker container or via platform adapters
+  (Netlify, Cloudflare, AWS Amplify, Render, Railway, etc.). For this project,
+  Vercel or a plain Node.js server (5.3/5.4) is the simplest path.
+
+--------------------------------------------------------------------------------
+6. TEST CHECKLIST (what to click through)
+--------------------------------------------------------------------------------
+Public:
+  [ ] / loads hero, categories, catalog and contact sections.
+  [ ] Search the catalog; filter by category and status; change sort order.
+  [ ] Open a product card (/item/<slug>); check gallery, specs and price total.
+  [ ] Click a pre-filled WhatsApp button (opens wa.me with the item message).
+  [ ] /request: fill the form, submit, confirm the success screen and the
+      composed WhatsApp link/message.
+  [ ] Resize to phone width: header, mobile bottom nav and forms remain usable.
+  [ ] Visit a bad slug (e.g. /item/does-not-exist) - expect a 404 page.
+
+Admin (no credentials):
+  [ ] /admin opens the dashboard with stat cards and shortcut links.
+  [ ] /admin/listings: search and filter the table; "View" opens a product.
+  [ ] /admin/listings/new: fill the form, toggle publish, click Save - success
+      message appears (data is not stored).
+  [ ] /admin/import: paste any 1688-looking URL, Fetch draft, edit fields,
+      adjust pricing, Publish - confirmation appears (mock data).
+  [ ] /admin/requests: filter by status, select a request, change status and
+      save a quote - UI updates locally.
+  [ ] Refresh any admin page: notice edits reset (expected in prototype mode).
+
+--------------------------------------------------------------------------------
+7. KNOWN LIMITATIONS OF THIS BUILD
+--------------------------------------------------------------------------------
+  - No authentication/session/cookies: /admin/* is public.
+  - No database, API routes, Supabase client or persistence of any kind.
+  - Product data (8 items) and request data (5 items) are hardcoded in
+    src/lib/data.ts.
+  - Images are generated SVG artwork; uploads only capture the filename.
+  - 1688 import is simulated with hardcoded data; no scraping or translation.
+  - Public request form does not send data to the admin inbox.
+  - Admin "Edit" opens the create form instead of editing the selected item.
+  - Admin dashboard stats and team-seat counts are static placeholders.
+  - Contact details in src/lib/site.ts are placeholders, not real accounts.
+  - No cart, checkout, payment, order history, customer database or tracking
+    (these belong to the later Phase 2 in Main Plan.txt).
+
+--------------------------------------------------------------------------------
+8. BEFORE A PERMANENT PUBLIC LAUNCH (IMPORTANT)
+--------------------------------------------------------------------------------
+This build deliberately gives everyone access to the admin panel. To make the
+site safe for real customers:
+
+  1. Add real authentication (the plan specifies Supabase Auth, invite-only
+     signup, Owner/Staff roles and a hard cap of 10 admin accounts).
+  2. Protect every /admin/* route (for example with Next.js Proxy/middleware or
+     a server-side session check in src/app/admin/layout.tsx) and remove the
+     open "Enter admin panel" button from src/app/login/page.tsx.
+  3. Restore `required` on the email/password inputs and verify credentials;
+     do not leave the empty-form bypass in place.
+  4. Replace the placeholder WhatsApp number, email and Snapchat handle in
+     src/lib/site.ts with the real Plug HQ accounts.
+  5. Back products and requests with a database, and connect the public
+     request form to the admin inbox.
+  6. Implement real image upload/storage, a real 1688 import/translation
+     pipeline, and real edit/delete persistence.
+  7. Re-run npm run lint, npm run typecheck and npm run build after changes.
+
+--------------------------------------------------------------------------------
+9. USEFUL COMMANDS
+--------------------------------------------------------------------------------
+  npm run dev        - development server with hot reload
+  npm run build      - create the optimized production build
+  npm run start      - serve the production build (go-live test locally)
+  npm run lint       - ESLint check
+  npm run typecheck  - TypeScript check (tsc --noEmit)
+
+================================================================================
+END OF DOCUMENT
+================================================================================

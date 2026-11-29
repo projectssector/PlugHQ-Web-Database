@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 0; width: 360px; background: #faf8f1; color: #171717; }
+      main { padding: 14px; }
+      h1 { font-size: 15px; margin: 0 0 8px; }
+      p { margin: 0 0 10px; color: #555; font-size: 12px; line-height: 1.4; }
+      button, a { width: 100%; box-sizing: border-box; border-radius: 10px; padding: 10px 12px; font-weight: 700; font-size: 13px; }
+      button { border: 0; background: #ffd400; cursor: pointer; }
+      button:disabled { opacity: .5; cursor: default; }
+      a { display: block; text-align: center; margin-top: 8px; border: 1px solid #ddd; color: #171717; text-decoration: none; background: white; }
+      pre { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid #e5e5e5; padding: 8px; border-radius: 8px; font-size: 11px; max-height: 180px; overflow: auto; }
+      .ok { color: #166534; } .err { color: #991b1b; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Plug HQ 1688 Importer</h1>
+      <p>Open a 1688 offer page while logged in, then send extracted draft data to Plug HQ.</p>
+      <button id="send">Send to Plug HQ</button>
+      <a href="#" id="options">Configure app URL / secret</a>
+      <p id="status"></p>
+      <pre id="result" hidden></pre>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

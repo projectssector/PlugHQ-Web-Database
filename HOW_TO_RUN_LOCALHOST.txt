@@ -1,0 +1,532 @@
+PLUG HQ WEB UI - HOW TO RUN LOCALLY ON WINDOWS
+==============================================
+
+This document shows how to run this website on your own computer, open it in a
+browser, test the important pages, stop it, and fix common problems.
+
+I already ran and tested this project successfully before writing this file.
+The site served correctly at http://localhost:3000 with HTTP 200 responses on
+the main pages listed in section 6 below.
+
+
+------------------------------------------------------------
+1. PROJECT DETAILS
+------------------------------------------------------------
+
+Project folder:
+  C:\Users\setor\Desktop\Workshop\PlugHQ\Plughq web Ui
+
+App name:
+  plughq-web-ui
+
+Framework:
+  Next.js 16.4.6 (App Router, Turbopack)
+
+React:
+  19.3.0
+
+Package manager:
+  npm
+
+Node.js version used during testing:
+  v26.3.0
+
+npm version used during testing:
+  12.2.1
+
+Minimum Node.js version required by Next.js 16:
+  20.9 or newer
+
+Local website address:
+  http://localhost:3000
+
+Important note:
+  There is no .env file in this project and no API key is needed just to run
+  the UI locally. The website currently runs from local data in src/lib/data.ts
+  and contact details in src/lib/site.ts.
+
+
+------------------------------------------------------------
+2. WHAT YOU NEED BEFORE YOU START
+------------------------------------------------------------
+
+You need:
+
+  1. Windows computer.
+  2. Node.js 20.9 or newer installed.
+     Check it with:
+
+       node --version
+
+     If you see a version lower than 20.9, install a recent Node.js LTS from
+     https://nodejs.org/ and restart your terminal after installing.
+
+  3. npm installed (it normally comes with Node.js).
+     Check it with:
+
+       npm --version
+
+  4. The project folder:
+
+       C:\Users\setor\Desktop\Workshop\PlugHQ\Plughq web Ui
+
+  5. A modern browser such as Chrome, Edge, Firefox, or Brave.
+
+
+------------------------------------------------------------
+3. FASTEST WAY TO RUN IT (DEVELOPMENT MODE)
+------------------------------------------------------------
+
+Development mode is the best mode for testing because changes to the code
+update in the browser automatically (hot reload).
+
+Step 1: Open a terminal
+
+  Press Windows + R, type:
+
+    cmd
+
+  and press Enter.
+
+  Or open PowerShell from the Start menu. Both work.
+
+Step 2: Go to the project folder
+
+  Copy and paste this command, then press Enter:
+
+    cd "C:\Users\setor\Desktop\Workshop\PlugHQ\Plughq web Ui"
+
+  The quotes are important because the folder name contains spaces.
+
+Step 3: Install dependencies (only needed the first time or after changes)
+
+  The project already had node_modules installed when I tested it, so I did
+  not need to reinstall. If you are on a fresh copy, or package.json /
+  package-lock.json changed, run:
+
+    npm ci
+
+  `npm ci` is recommended because package-lock.json exists. It installs the
+  exact dependency versions. If `npm ci` fails because there is no lock file
+  in your copy, use:
+
+    npm install
+
+Step 4: Start the website
+
+  Run:
+
+    npm run dev
+
+  You should see output similar to this:
+
+    ▲ Next.js 16.4.6 (Turbopack)
+    - Local:   http://localhost:3000
+    - Network: http://169.254.203.175:3000
+    ✓ Ready in about 1 second
+    - Cache Components enabled
+    - Partial Prefetching enabled
+
+  Your Network IP address may be different. That is normal.
+
+Step 5: Open the website
+
+  In your browser, go to:
+
+    http://localhost:3000
+
+  You can also use:
+
+    http://127.0.0.1:3000
+
+  Do NOT open src/app/page.tsx directly as a file. It must be served by the
+  Next.js development server.
+
+Step 6: Keep the terminal open
+
+  While the terminal window is open, the website is running. If you close the
+  terminal, the server stops.
+
+Step 7: Stop the website
+
+  Click on the terminal window and press:
+
+    Ctrl + C
+
+  Then press Y if Windows asks to terminate the batch job.
+
+
+------------------------------------------------------------
+4. CURRENT STATUS - THE SITE WAS ALREADY STARTED FOR TESTING
+------------------------------------------------------------
+
+During verification I started the development server in the background and
+confirmed these pages returned HTTP 200:
+
+  /                                  -> HTTP 200
+  /request                           -> HTTP 200
+  /login                             -> HTTP 200
+  /admin                             -> HTTP 200
+  /admin/listings                    -> HTTP 200
+  /item/samsung-galaxy-s24-ultra     -> HTTP 200
+
+So you can immediately open:
+
+  http://localhost:3000
+
+If you want to stop my background server before running your own, see section
+9, "Port 3000 already in use / server already running".
+
+If you just want to test the site now, do nothing else and open the URL.
+
+
+------------------------------------------------------------
+5. DEVELOPMENT MODE VS PRODUCTION MODE
+------------------------------------------------------------
+
+There are two ways to run the site locally.
+
+A) Development mode - recommended for testing/editing
+
+   Command:
+
+     npm run dev
+
+   URL:
+
+     http://localhost:3000
+
+   Features:
+     - Fast refresh when you edit files.
+     - Developer error overlay if something breaks.
+     - Pages compile when you first open them, so the very first visit can take
+       a few seconds.
+     - Uses .next/dev for build cache.
+
+   Use this while you are testing or changing the UI.
+
+B) Production mode - closer to how it runs on a real server
+
+   Commands:
+
+     npm run build
+     npm run start
+
+   URL:
+
+     http://localhost:3000
+
+   Features:
+     - Optimized/minified build.
+     - No developer hot reload.
+     - Better final check before deployment.
+     - Build errors appear during `npm run build`.
+
+   Use this when you want to check the final version. After switching from
+   dev to production, stop the dev server first with Ctrl + C.
+
+
+------------------------------------------------------------
+6. PAGES TO TEST AFTER OPENING THE SITE
+------------------------------------------------------------
+
+Open these addresses one by one in the browser:
+
+  Home / catalog
+    http://localhost:3000
+
+  Search (example)
+    http://localhost:3000/?q=phone
+
+  Category filter (example)
+    http://localhost:3000/?category=Fashion#catalog
+
+  Request an item
+    http://localhost:3000/request
+
+  Staff login page
+    http://localhost:3000/login
+
+  Admin overview
+    http://localhost:3000/admin
+
+  Admin listings
+    http://localhost:3000/admin/listings
+
+  Add new listing
+    http://localhost:3000/admin/listings/new
+
+  Import tools
+    http://localhost:3000/admin/import
+
+  Admin requests
+    http://localhost:3000/admin/requests
+
+  Item detail page (verified working)
+    http://localhost:3000/item/samsung-galaxy-s24-ultra
+
+What to check:
+
+  - The page title shown in the browser tab.
+  - Navigation header and footer appear.
+  - Product cards/images render.
+  - Search and category buttons work.
+  - Buttons and links open the right pages.
+  - Admin pages render their tables/forms.
+  - No red development error overlay appears.
+
+Note:
+  The contact details in src/lib/site.ts are placeholders, for example the
+  WhatsApp number is 233000000000 and email is hello@plughq.example. Links may
+  open correctly, but they do not represent a real configured business until
+  you update that file.
+
+
+------------------------------------------------------------
+7. USEFUL EXTRA COMMANDS
+------------------------------------------------------------
+
+Run these from the same project folder.
+
+Check code quality:
+
+  npm run lint
+
+Check TypeScript types:
+
+  npm run typecheck
+
+Build for production:
+
+  npm run build
+
+Start the production server after a successful build:
+
+  npm run start
+
+I ran `npm run lint` and `npm run typecheck` during verification and both
+completed without errors.
+
+
+------------------------------------------------------------
+8. RUNNING ON A DIFFERENT PORT
+------------------------------------------------------------
+
+If port 3000 is busy, or you want a second server on another port, run:
+
+  npm run dev -- -p 3001
+
+Then open:
+
+  http://localhost:3001
+
+You can replace 3001 with any free port, for example 4000.
+
+PowerShell alternative using an environment variable:
+
+  $env:PORT=3001
+  npm run dev
+
+In Command Prompt the equivalent is:
+
+  set PORT=3001
+  npm run dev
+
+
+------------------------------------------------------------
+9. PORT 3000 ALREADY IN USE / SERVER ALREADY RUNNING
+------------------------------------------------------------
+
+Next.js 16 keeps a dev lock file in .next/dev/lock. If a development server is
+already running for this project, a new `npm run dev` may print the existing
+server URL and process ID instead of starting a second one. In that case, just
+open the URL it prints.
+
+To see what is listening on port 3000 in PowerShell:
+
+  Get-NetTCPConnection -LocalPort 3000
+
+If you want to stop the process using port 3000:
+
+  Get-NetTCPConnection -LocalPort 3000 |
+    Select-Object -ExpandProperty OwningProcess
+
+Then copy the PID (process ID) and run:
+
+  Stop-Process -Id 12345 -Force
+
+Replace 12345 with the real PID you got.
+
+In Command Prompt you can use:
+
+  netstat -ano | findstr :3000
+  taskkill /PID 12345 /F /T
+
+Only kill a process if you are sure it belongs to this project.
+
+
+------------------------------------------------------------
+10. ACCESSING FROM ANOTHER DEVICE ON THE SAME WI-FI
+------------------------------------------------------------
+
+The dev terminal prints a Network address, for example:
+
+  http://169.254.203.175:3000
+
+You can try that address on your phone or another computer connected to the
+same network.
+
+If it does not load:
+
+  - Windows Firewall may be blocking Node.js. Allow Node.js through the
+    firewall, or disable firewall only temporarily for testing.
+  - Your phone/computer may be on a different network (for example mobile
+    data instead of Wi-Fi).
+  - The Network IP may change after restarting your router or machine.
+
+For normal local testing, use http://localhost:3000.
+
+
+------------------------------------------------------------
+11. COMMON PROBLEMS AND FIXES
+------------------------------------------------------------
+
+Problem: `npm` is not recognized
+  Fix: Node.js is not installed or your terminal was not restarted after
+  installation. Install Node.js 20.9+ from https://nodejs.org/, close and
+  reopen the terminal, then try again.
+
+Problem: `cd` says the system cannot find the path
+  Fix: Check the folder path. It must be exactly:
+
+    C:\Users\setor\Desktop\Workshop\PlugHQ\Plughq web Ui
+
+  Make sure the quotes are included because of the space in "web Ui".
+
+Problem: npm ci fails
+  Fix: Delete node_modules if it is corrupted, then run:
+
+    npm ci
+
+  If package-lock.json is missing from your copy, run:
+
+    npm install
+
+Problem: Port 3000 already in use
+  Fix: Use another port:
+
+    npm run dev -- -p 3001
+
+  Then open http://localhost:3001. See section 9 for stopping the old server.
+
+Problem: Browser shows "This site can't be reached"
+  Fix:
+    1. Check the terminal still says Ready and has no errors.
+    2. Confirm the URL is http://localhost:3000.
+    3. Try http://127.0.0.1:3000.
+    4. Try a different browser.
+    5. Restart the server with Ctrl + C, then `npm run dev`.
+
+Problem: Red error overlay appears in the browser
+  Fix: Read the error message in the browser and terminal. It usually shows
+  the exact file and line. Fix that file, save it, and the page will reload
+  automatically.
+
+Problem: Page looks old or styling looks wrong
+  Fix: Hard refresh with Ctrl + F5, or clear the browser cache. Also check the
+  terminal for compilation messages.
+
+Problem: First page load is slow
+  Fix: Normal in development mode. Next.js compiles routes when you first open
+  them. Later visits are faster. Use `npm run build` + `npm run start` for a
+  fully optimized local run.
+
+Problem: TypeScript or lint errors
+  Fix: Run these and repair the reported lines:
+
+    npm run lint
+    npm run typecheck
+
+
+------------------------------------------------------------
+12. QUICK REFERENCE (COPY/PASTE)
+------------------------------------------------------------
+
+Open a terminal in the project folder, then:
+
+  cd "C:\Users\setor\Desktop\Workshop\PlugHQ\Plughq web Ui"
+  npm ci
+  npm run dev
+
+Open:
+
+  http://localhost:3000
+
+Stop:
+
+  Ctrl + C
+
+Different port:
+
+  npm run dev -- -p 3001
+
+Production check:
+
+  npm run build
+  npm run start
+
+Quality checks:
+
+  npm run lint
+  npm run typecheck
+
+
+------------------------------------------------------------
+13. FILES THIS PROJECT USES FOR LOCAL RUNNING
+------------------------------------------------------------
+
+  package.json
+    Contains the scripts: dev, build, start, lint, typecheck.
+
+  package-lock.json
+    Locks exact dependency versions for `npm ci`.
+
+  next.config.ts
+    Next.js settings. This project enables Cache Components, Partial
+    Prefetching, and Tailwind CSS through Turbopack.
+
+  tsconfig.json
+    TypeScript configuration.
+
+  src/app/
+    App Router pages. For example src/app/page.tsx is the home page.
+
+  src/components/
+    Reusable UI components.
+
+  src/lib/data.ts
+    Local demo/product data.
+
+  src/lib/site.ts
+    Site name/contact details and helpers.
+
+  node_modules/
+    Installed packages. Do not edit files inside this folder.
+
+  .next/
+    Build and dev cache generated by Next.js. Do not edit files inside this
+    folder.
+
+
+------------------------------------------------------------
+14. FINAL CHECKLIST
+------------------------------------------------------------
+
+[ ] Node.js 20.9+ installed (`node --version`)
+[ ] In the correct project folder
+[ ] Dependencies installed (`npm ci` or `npm install`)
+[ ] `npm run dev` started successfully
+[ ] http://localhost:3000 opens the Plug HQ home page
+[ ] Main routes listed in section 6 load without errors
+[ ] Terminal left open while testing
+[ ] Ctrl + C used to stop the server when finished
