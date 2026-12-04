@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { whatsappLink } from "@/lib/site";
+import { CONTACT, whatsappLink } from "@/lib/site";
 import { Icon, type IconName } from "@/components/icons";
 
 const items: { href: string; label: string; icon: IconName }[] = [
@@ -37,6 +37,7 @@ export function MobileNav() {
           href={whatsappLink("Hi Plug HQ, I need help finding an item.")}
           target="_blank"
           rel="noreferrer"
+          aria-label={`Chat on WhatsApp: ${CONTACT.whatsappHandle}`}
           className="flex flex-col items-center gap-1 py-2.5 text-[10px] font-bold text-[#25d366]"
         >
           <Icon name="whatsapp" className="size-5" />

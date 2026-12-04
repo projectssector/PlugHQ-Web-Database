@@ -32,6 +32,7 @@ export interface Product {
   location: string;
   deliveredOn: string;
   isPublished: boolean;
+  images: string[];
 }
 
 export interface CustomerRequest {
@@ -47,249 +48,199 @@ export interface CustomerRequest {
   quotedTotal?: number;
 }
 
-export const products: Product[] = [
-  {
-    slug: "iphone-15-pro-max-256gb",
-    title: "Apple iPhone 15 Pro Max 256GB",
-    description:
-      "A past order sourced from 1688 and delivered in Accra. Factory unlocked, clean condition and ready for daily use.",
-    category: "Phones & Tablets",
-    status: "PAST_ORDER_SOLD",
-    art: 1,
-    itemPrice: 3500,
-    shippingAndMargin: 420,
-    localDelivery: 30,
-    specifications: [
-      { label: "Storage", value: "256GB" },
-      { label: "Colour", value: "Natural Titanium" },
-      { label: "Condition", value: "Like new" },
-      { label: "Network", value: "Unlocked" },
-    ],
-    source: "HYBRID_1688",
-    location: "East Legon, Accra",
-    deliveredOn: "12 Sep 2026",
-    isPublished: true,
-  },
-  {
-    slug: "air-jordan-1-high-og",
-    title: "Air Jordan 1 High OG Sneakers",
-    description:
-      "Classic high-top sneakers ordered for a customer in Kumasi. Verified pair with original box and spare laces.",
-    category: "Sneakers",
-    status: "PAST_ORDER_SOLD",
-    art: 2,
-    itemPrice: 1200,
-    shippingAndMargin: 180,
-    localDelivery: 20,
-    specifications: [
-      { label: "Sizes", value: "40 – 45" },
-      { label: "Colour", value: "Black / White" },
-      { label: "Material", value: "Leather" },
-      { label: "Packaging", value: "Original box" },
-    ],
-    source: "HYBRID_1688",
-    location: "Kumasi, Ashanti",
-    deliveredOn: "28 Aug 2026",
-    isPublished: true,
-  },
-  {
-    slug: "sony-wh-1000xm5-headphones",
-    title: "Sony WH-1000XM5 Wireless Headphones",
-    description:
-      "Noise-cancelling over-ear headphones currently on the way from China. Expected to land in Ghana this month.",
-    category: "Electronics",
-    status: "IN_TRANSIT",
-    art: 3,
-    itemPrice: 980,
-    shippingAndMargin: 150,
-    localDelivery: 20,
-    specifications: [
-      { label: "Type", value: "Over-ear" },
-      { label: "Battery", value: "Up to 30 hours" },
-      { label: "Connectivity", value: "Bluetooth 5.2" },
-      { label: "Colour", value: "Black" },
-    ],
-    source: "HYBRID_1688",
-    location: "Tema, Greater Accra",
-    deliveredOn: "ETA 06 Dec 2026",
-    isPublished: true,
-  },
-  {
-    slug: "kids-school-backpack-set",
-    title: "Kids School Backpack & Lunch Bag Set",
-    description:
-      "Lightweight three-piece school set with padded straps. Popular with parents ordering for the new term.",
-    category: "Accessories",
-    status: "AVAILABLE_TO_ORDER",
-    art: 4,
-    itemPrice: 180,
-    shippingAndMargin: 90,
-    localDelivery: 15,
-    specifications: [
-      { label: "Pieces", value: "Backpack + lunch bag + pencil case" },
-      { label: "Material", value: "Water-resistant polyester" },
-      { label: "Colours", value: "Navy, Pink, Green" },
-      { label: "Age", value: "6 – 12 years" },
-    ],
-    source: "MANUAL_CAMERA",
-    location: "Dansoman, Accra",
-    deliveredOn: "Ready to order",
-    isPublished: true,
-  },
-  {
-    slug: "samsung-galaxy-s24-ultra",
-    title: "Samsung Galaxy S24 Ultra 512GB",
-    description:
-      "Flagship handset delivered to a customer in Tema. Full kit with charger, cable and protective case.",
-    category: "Phones & Tablets",
-    status: "PAST_ORDER_SOLD",
-    art: 5,
-    itemPrice: 4200,
-    shippingAndMargin: 500,
-    localDelivery: 30,
-    specifications: [
-      { label: "Storage", value: "512GB" },
-      { label: "Colour", value: "Titanium Grey" },
-      { label: "Camera", value: "200MP" },
-      { label: "Condition", value: "Brand new" },
-    ],
-    source: "HYBRID_1688",
-    location: "Tema, Greater Accra",
-    deliveredOn: "04 Sep 2026",
-    isPublished: true,
-  },
-  {
-    slug: "stainless-steel-blender",
-    title: "Stainless Steel Countertop Blender",
-    description:
-      "Powerful kitchen blender with multiple speed settings. A recent addition to our home & living showcase.",
-    category: "Home & Living",
-    status: "AVAILABLE_TO_ORDER",
-    art: 6,
-    itemPrice: 320,
-    shippingAndMargin: 120,
-    localDelivery: 20,
-    specifications: [
-      { label: "Capacity", value: "1.8 litres" },
-      { label: "Power", value: "1200W" },
-      { label: "Blades", value: "6 stainless steel" },
-      { label: "Colours", value: "Silver / Black" },
-    ],
-    source: "MANUAL_CAMERA",
-    location: "Achimota, Accra",
-    deliveredOn: "Ready to order",
-    isPublished: true,
-  },
-  {
-    slug: "leather-biker-jacket",
-    title: "Men's Leather Biker Jacket",
-    description:
-      "Slim-fit faux leather jacket photographed on arrival. Sizes can be sourced again on request.",
-    category: "Fashion",
-    status: "IN_TRANSIT",
-    art: 7,
-    itemPrice: 650,
-    shippingAndMargin: 160,
-    localDelivery: 20,
-    specifications: [
-      { label: "Sizes", value: "M – XXL" },
-      { label: "Material", value: "Faux leather" },
-      { label: "Lining", value: "Polyester" },
-      { label: "Colour", value: "Black" },
-    ],
-    source: "MANUAL_CAMERA",
-    location: "Spintex, Accra",
-    deliveredOn: "ETA 18 Dec 2026",
-    isPublished: true,
-  },
-  {
-    slug: "smart-watch-series-9",
-    title: "Smart Watch Series 9 with Strap",
-    description:
-      "Fitness tracker with heart-rate monitor and interchangeable straps. Verified and packaged before shipping.",
-    category: "Accessories",
-    status: "AVAILABLE_TO_ORDER",
-    art: 8,
-    itemPrice: 540,
-    shippingAndMargin: 110,
-    localDelivery: 15,
-    specifications: [
-      { label: "Display", value: "1.9 inch AMOLED" },
-      { label: "Battery", value: "Up to 7 days" },
-      { label: "Water rating", value: "IP68" },
-      { label: "Straps", value: "3 included" },
-    ],
-    source: "HYBRID_1688",
-    location: "East Legon, Accra",
-    deliveredOn: "Ready to order",
-    isPublished: true,
-  },
-];
-
-export const customerRequests: CustomerRequest[] = [
-  {
-    id: "REQ-2048",
-    customerName: "Ama Serwaa",
-    channel: "SNAPCHAT",
-    contact: "@ama.serwaa",
-    itemDescription: "Kids rain boots, size 32, any bright colour",
-    deliveryLocation: "East Legon, Accra",
-    status: "NEW",
-    createdAt: "Today, 09:14",
-  },
-  {
-    id: "REQ-2047",
-    customerName: "Kwame Mensah",
-    channel: "WHATSAPP",
-    contact: "+233 24 *** 1188",
-    itemDescription: "Bluetooth speaker with solar charging",
-    referenceLink: "detail.1688.com/offer/1234567.html",
-    deliveryLocation: "Tema, Greater Accra",
-    status: "QUOTED",
-    createdAt: "Today, 08:02",
-    quotedTotal: 460,
-  },
-  {
-    id: "REQ-2046",
-    customerName: "Efua Boateng",
-    channel: "SNAPCHAT",
-    contact: "@efua.boateng",
-    itemDescription: "Wireless keyboard and mouse combo",
-    deliveryLocation: "Kumasi, Ashanti",
-    status: "ORDERED",
-    createdAt: "Yesterday, 17:45",
-    quotedTotal: 380,
-  },
-  {
-    id: "REQ-2045",
-    customerName: "Yaw Oppong",
-    channel: "PHONE",
-    contact: "+233 20 *** 4401",
-    itemDescription: "Car seat covers, leather look, Toyota Corolla",
-    deliveryLocation: "Achimota, Accra",
-    status: "COMPLETED",
-    createdAt: "Yesterday, 11:20",
-    quotedTotal: 720,
-  },
-  {
-    id: "REQ-2044",
-    customerName: "Zoe Adams",
-    channel: "WHATSAPP",
-    contact: "+233 55 *** 0092",
-    itemDescription: "Pet grooming gloves",
-    deliveryLocation: "Cantonments, Accra",
-    status: "DECLINED",
-    createdAt: "22 Nov 2026",
-  },
-];
-
-export function getProduct(slug: string) {
-  return products.find((product) => product.slug === slug);
+export interface CustomerRequestInput {
+  customerName: string;
+  channel: "SNAPCHAT" | "WHATSAPP" | "PHONE";
+  contact: string;
+  itemDescription: string;
+  referenceLink?: string;
+  deliveryLocation: string;
 }
 
-export function relatedProducts(slug: string) {
-  const current = getProduct(slug);
+export const products: Product[] = [];
+export const customerRequests: CustomerRequest[] = [];
+
+type ProductRow = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  category: string | null;
+  status: ListingStatus;
+  source: ImportSource;
+  item_price_ghs: string | number | null;
+  shipping_and_margin_ghs: string | number | null;
+  local_delivery_ghs: string | number | null;
+  specifications: unknown;
+  art: number | string | null;
+  location: string | null;
+  delivered_on: string | null;
+  is_published: boolean | null;
+};
+
+type ProductImageRow = {
+  product_id: string;
+  storage_path: string | null;
+  public_url: string | null;
+  source_url: string | null;
+  sort_order: number | string | null;
+  is_primary: boolean | null;
+};
+
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+const imageSelect = "product_id,storage_path,public_url,source_url,sort_order,is_primary";
+
+function hasSupabaseConfig() {
+  return Boolean(supabaseUrl && supabaseAnonKey);
+}
+
+function restHeaders() {
+  return {
+    apikey: supabaseAnonKey,
+    Authorization: `Bearer ${supabaseAnonKey}`,
+  };
+}
+
+async function supabaseSelect<T>(table: string, params: URLSearchParams): Promise<T[]> {
+  if (!hasSupabaseConfig()) return [];
+
+  const response = await fetch(`${supabaseUrl}/rest/v1/${table}?${params.toString()}`, {
+    headers: restHeaders(),
+    cache: "no-store",
+  });
+  if (!response.ok) return [];
+
+  return (await response.json()) as T[];
+}
+
+function toText(value: unknown) {
+  return typeof value === "string" || typeof value === "number" ? String(value) : "";
+}
+
+function toNumber(value: unknown) {
+  const parsed = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function toSpecifications(value: unknown): Specification[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const record = item as Record<string, unknown>;
+    const label = toText(record.label);
+    const specValue = toText(record.value);
+    return label || specValue ? [{ label, value: specValue }] : [];
+  });
+}
+
+export function publicImageUrl(row: ProductImageRow) {
+  if (row.public_url) return row.public_url;
+  if (row.storage_path && supabaseUrl) {
+    return `${supabaseUrl}/storage/v1/object/public/product-images/${row.storage_path.replace(/^\/+/, "")}`;
+  }
+  return row.source_url ?? "";
+}
+
+export function displayImageUrl(url: string) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" && parsed.hostname.endsWith(".alicdn.com")) {
+      return `/api/image-proxy?url=${encodeURIComponent(url)}`;
+    }
+  } catch {
+    return url;
+  }
+  return url;
+}
+
+function toProduct(row: ProductRow, imageRows: ProductImageRow[]): Product {
+  const images = [...imageRows]
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.is_primary)) - Number(Boolean(a.is_primary)) ||
+        toNumber(a.sort_order) - toNumber(b.sort_order),
+    )
+    .map(publicImageUrl)
+    .filter(Boolean)
+    .map(displayImageUrl);
+
+  return {
+    slug: row.slug,
+    title: row.title,
+    description: row.description ?? "",
+    category: row.category || "Accessories",
+    status: row.status,
+    art: toNumber(row.art) || 1,
+    itemPrice: toNumber(row.item_price_ghs),
+    shippingAndMargin: toNumber(row.shipping_and_margin_ghs),
+    localDelivery: toNumber(row.local_delivery_ghs),
+    specifications: toSpecifications(row.specifications),
+    source: row.source,
+    location: row.location || "Accra, Ghana",
+    deliveredOn: row.delivered_on || "Ready to order",
+    isPublished: Boolean(row.is_published),
+    images,
+  };
+}
+
+export async function getPublishedProducts(): Promise<Product[]> {
+  const rows = await supabaseSelect<ProductRow>(
+    "products",
+    new URLSearchParams({
+      select:
+        "id,slug,title,description,category,status,source,item_price_ghs,shipping_and_margin_ghs,local_delivery_ghs,specifications,art,location,delivered_on,is_published",
+      is_published: "eq.true",
+      order: "created_at.desc",
+    }),
+  );
+  if (!rows.length) return [];
+
+  const imageRows = await supabaseSelect<ProductImageRow>(
+    "product_images",
+    new URLSearchParams({ select: imageSelect, order: "sort_order.asc" }),
+  );
+  const byProduct = new Map<string, ProductImageRow[]>();
+  for (const image of imageRows) {
+    const list = byProduct.get(image.product_id) ?? [];
+    list.push(image);
+    byProduct.set(image.product_id, list);
+  }
+
+  return rows.map((row) => toProduct(row, byProduct.get(row.id) ?? []));
+}
+
+export async function getPublishedProductBySlug(slug: string): Promise<Product | null> {
+  const rows = await supabaseSelect<ProductRow>(
+    "products",
+    new URLSearchParams({
+      select:
+        "id,slug,title,description,category,status,source,item_price_ghs,shipping_and_margin_ghs,local_delivery_ghs,specifications,art,location,delivered_on,is_published",
+      slug: `eq.${slug}`,
+      is_published: "eq.true",
+      limit: "1",
+    }),
+  );
+  const row = rows[0];
+  if (!row) return null;
+
+  const imageRows = await supabaseSelect<ProductImageRow>(
+    "product_images",
+    new URLSearchParams({
+      select: imageSelect,
+      product_id: `eq.${row.id}`,
+      order: "sort_order.asc",
+    }),
+  );
+
+  return toProduct(row, imageRows);
+}
+
+export function relatedProducts(slug: string, products: Product[] = []) {
+  const current = products.find((product) => product.slug === slug);
   if (!current) return products.slice(0, 3);
+
   return products
     .filter(
       (product) =>
@@ -301,4 +252,38 @@ export function relatedProducts(slug: string) {
 
 export function totalFor(product: Product) {
   return product.itemPrice + product.shippingAndMargin + product.localDelivery;
+}
+
+export async function createCustomerRequest(input: CustomerRequestInput) {
+  if (!hasSupabaseConfig()) throw new Error("Supabase is not configured.");
+
+  const requestCode = `REQ-${Date.now().toString(36).toUpperCase()}-${Math.random()
+    .toString(36)
+    .slice(2, 6)
+    .toUpperCase()}`;
+
+  const response = await fetch(`${supabaseUrl}/rest/v1/customer_requests`, {
+    method: "POST",
+    headers: {
+      ...restHeaders(),
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify({
+      request_code: requestCode,
+      customer_name: input.customerName,
+      channel: input.channel,
+      contact: input.contact,
+      item_description: input.itemDescription,
+      reference_link: input.referenceLink || null,
+      delivery_location: input.deliveryLocation,
+      status: "NEW",
+    }),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(detail || `Request failed (${response.status}).`);
+  }
 }

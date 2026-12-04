@@ -62,6 +62,7 @@ export function ListingForm() {
     location: "Accra, Ghana",
     deliveredOn: "Ready to order",
     isPublished: form.publish,
+    images: [],
   };
 
   return (

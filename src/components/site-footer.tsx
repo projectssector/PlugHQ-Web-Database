@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, SOCIAL_LINKS } from "@/lib/site";
+import { Icon } from "@/components/icons";
 
 export function SiteFooter() {
   return (
@@ -31,8 +32,14 @@ export function SiteFooter() {
         <div>
           <h3 className="text-sm font-bold">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm text-white/65">
-            <li>{CONTACT.snapchatHandle} on Snapchat</li>
-            <li>{CONTACT.phoneDisplay}</li>
+            {SOCIAL_LINKS.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-brand">
+                  <Icon name={link.icon} className="size-4" />
+                  {link.handle} on {link.label}
+                </a>
+              </li>
+            ))}
             <li>{CONTACT.email}</li>
             <li>{CONTACT.location}</li>
           </ul>

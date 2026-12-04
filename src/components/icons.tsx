@@ -4,6 +4,8 @@ export type IconName =
   | "search"
   | "snapchat"
   | "whatsapp"
+  | "facebook"
+  | "instagram"
   | "phone"
   | "arrowRight"
   | "arrowLeft"
@@ -38,6 +40,8 @@ const paths: Record<IconName, ReactNode> = {
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
   snapchat: <><path d="M12 3c4 0 7 3 7 7v4l2 1.5-2.5 1-.5 2-2-1-2 1.5h-4L9 17.5 7 19l-.5-2L4 15.5 6 14v-4c0-4 3-7 6-7Z" /><path d="M10 19.5h4" /></>,
   whatsapp: <><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 20 12Z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.5-1.7-1-1 1c-1-.4-1.8-1.2-2.2-2.2l1-1-1-1.7-1.8 1Z" /></>,
+  facebook: <path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9a1 1 0 0 1 1-1Z" />,
+  instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></>,
   phone: <><path d="M6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.1 5.1L15 11.5l4 1.5v3c0 1-.8 2-2 2A15 15 0 0 1 4 5c0-1.2 1-2 2-2Z" /></>,
   arrowRight: <><path d="M4 12h15" /><path d="m14 7 5 5-5 5" /></>,
   arrowLeft: <><path d="M20 12H5" /><path d="m10 7-5 5 5 5" /></>,

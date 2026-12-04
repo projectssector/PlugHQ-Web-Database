@@ -2,27 +2,52 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { createCustomerRequest } from "@/lib/data";
 import { CONTACT, whatsappLink } from "@/lib/site";
 import { Icon } from "@/components/icons";
 
 const fieldClass =
   "mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-3 text-sm outline-none transition focus:border-ink";
 
+type ContactChannel = "SNAPCHAT" | "WHATSAPP" | "PHONE";
+
 export function RequestForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [preview, setPreview] = useState("");
   const [details, setDetails] = useState({
     name: "",
-    channel: "SNAPCHAT",
+    channel: "SNAPCHAT" as ContactChannel,
     contact: "",
     item: "",
     link: "",
     location: "",
   });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError("");
+    try {
+      await createCustomerRequest({
+        customerName: details.name.trim(),
+        channel: details.channel,
+        contact: details.contact.trim(),
+        itemDescription: details.item.trim(),
+        referenceLink: details.link.trim() || undefined,
+        deliveryLocation: details.location.trim(),
+      });
+      setSubmitted(true);
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "We could not save your request. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -76,7 +101,7 @@ export function RequestForm() {
         <select
           value={details.channel}
           onChange={(event) =>
-            setDetails({ ...details, channel: event.target.value })
+            setDetails({ ...details, channel: event.target.value as ContactChannel })
           }
           className={fieldClass}
         >
@@ -147,15 +172,24 @@ export function RequestForm() {
           </span>
         </label>
       </div>
+      {error ? (
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2"
+        >
+          {error}
+        </p>
+      ) : null}
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">
-          Prefer chat? Message {CONTACT.snapchatHandle} or call {CONTACT.phoneDisplay}.
+          Prefer chat? Message {CONTACT.snapchatHandle} on Snapchat or {CONTACT.whatsappHandle} on WhatsApp.
         </p>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold hover:bg-brand-dark"
+          disabled={submitting}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Send sourcing request
+          {submitting ? "Sending..." : "Send sourcing request"}
           <Icon name="arrowRight" className="size-4" />
         </button>
       </div>

@@ -9,7 +9,11 @@ import { PriceBreakdown } from "@/components/price-breakdown";
 import { ProductCard } from "@/components/product-card";
 import { StatusBadge } from "@/components/status-badge";
 import { StorefrontShell } from "@/components/storefront-shell";
-import { getProduct, products, relatedProducts } from "@/lib/data";
+import {
+  loadPublishedProductBySlug,
+  loadPublishedProducts,
+} from "@/lib/catalog-server";
+import { relatedProducts } from "@/lib/data";
 import { productMessage } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,16 +21,15 @@ export const metadata: Metadata = {
   description: "A real Plug HQ sourced item with a transparent GHS price breakdown.",
 };
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
-
 async function ProductDetails({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const [product, allProducts] = await Promise.all([
+    loadPublishedProductBySlug(slug),
+    loadPublishedProducts(),
+  ]);
   if (!product) notFound();
 
-  const related = relatedProducts(slug);
+  const related = relatedProducts(slug, allProducts);
 
   return (
     <>
@@ -39,7 +42,7 @@ async function ProductDetails({ params }: { params: Promise<{ slug: string }> })
       </nav>
 
       <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <Gallery art={product.art} title={product.title} />
+        <Gallery art={product.art} title={product.title} images={product.images} />
 
         <div>
           <div className="flex flex-wrap items-center gap-2">

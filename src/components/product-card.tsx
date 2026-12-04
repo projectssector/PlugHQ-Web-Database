@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { totalFor, type Product } from "@/lib/data";
 import { formatGHS } from "@/lib/site";
@@ -12,10 +13,21 @@ export function ProductCard({ product }: { product: Product }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative aspect-square overflow-hidden bg-canvas">
-        <ProductArt
-          art={product.art}
-          className="size-full transition duration-300 group-hover:scale-105"
-        />
+        {product.images[0] ? (
+          <Image
+            src={product.images[0]}
+            alt={product.title}
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <ProductArt
+            art={product.art}
+            className="size-full transition duration-300 group-hover:scale-105"
+          />
+        )}
         <div className="absolute left-3 top-3">
           <StatusBadge status={product.status} />
         </div>

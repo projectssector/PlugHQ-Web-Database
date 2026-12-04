@@ -5,7 +5,7 @@ import { ContactActions } from "@/components/contact-actions";
 import { Icon, type IconName } from "@/components/icons";
 import { ProductArt } from "@/components/product-art";
 import { StorefrontShell } from "@/components/storefront-shell";
-import { products } from "@/lib/data";
+import { loadPublishedProducts } from "@/lib/catalog-server";
 import { CATEGORIES, productMessage } from "@/lib/site";
 
 const steps: { icon: IconName; title: string; text: string }[] = [
@@ -43,6 +43,7 @@ function firstValue(value: string | string[] | undefined) {
 
 async function CatalogSection({ searchParams }: { searchParams: Promise<HomeParams> }) {
   const params = await searchParams;
+  const products = await loadPublishedProducts();
   return (
     <Catalog
       products={products}
@@ -135,11 +136,11 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeParam
             </div>
             <div className="col-span-2 flex items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white sm:px-5">
               <div>
-                <p className="text-xs text-white/60">Latest delivered order</p>
-                <p className="text-sm font-bold">Samsung Galaxy S24 Ultra</p>
+                <p className="text-xs text-white/60">Latest order showcase</p>
+                <p className="text-sm font-bold">Real Plug HQ orders</p>
               </div>
               <Link
-                href="/item/samsung-galaxy-s24-ultra"
+                href="/#catalog"
                 className="inline-flex items-center gap-1 text-xs font-bold text-brand"
               >
                 View <Icon name="arrowRight" className="size-3.5" />
